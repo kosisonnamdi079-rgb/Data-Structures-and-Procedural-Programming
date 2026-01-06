@@ -1,0 +1,46 @@
+# Sample input arrays
+set1 = [3, 1, 7, 9]
+set2 = [2, 4, 1, 9, 3]
+
+# Initialize sum
+sum_distinct = 0
+
+# Add elements from set1 that are not in set2
+for elem in set1:
+    if elem not in set2:
+        sum_distinct += elem
+
+# Add elements from set2 that are not in set1
+for elem in set2:
+    if elem not in set1:
+        sum_distinct += elem
+
+# Output the sum of distinct elements
+print("Sum of distinct elements:", sum_distinct)
+
+
+# Python
+# Function to calculate the dot product of two vectors
+
+def dot_product(vector1, vector2):
+    """
+    Calculate the dot product of two vectors.
+    Parameters:
+        vector1 (list or tuple): First vector of numbers.
+        vector2 (list or tuple): Second vector of numbers.
+    Returns:
+        float: The dot product result.
+    Raises:
+        ValueError: If the two vectors are not of the same length.
+    """
+    if len(vector1) != len(vector2):
+        raise ValueError("Vectors must be of the same length")
+    
+    # Calculate the sum of products of corresponding elements
+    result = sum(a * b for a, b in zip(vector1, vector2))
+    return result
+    # Example usage
+if __name__ == "__main__":
+    vec1 = [1, 2, 3]
+    vec2 = [4, 5, 6]
+    print("Dot product:", dot_product(vec1, vec2))
